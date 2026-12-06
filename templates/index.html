@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&display=swap"
+        rel="stylesheet">
+    <title>Music Playlist Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 55px 25px 70px;
+            font-family: "Passero One", sans-serif;
+            color: #f5f5f5;
+            background:
+                radial-gradient(ellipse at top, #000000 0%, transparent 55%),
+                linear-gradient(135deg, #000509, #000e01, #101820);
+            line-height: 1.7;
+        }
+
+        /* ===== MAIN HEADING ===== */
+        h1 {
+            max-width: 1000px;
+            margin: 0 auto 12px;
+            text-align: center;
+            font-family: "Press Start 2P", system-ui;
+            font-size: clamp(22px, 3.2vw, 38px);
+            line-height: 1.8;
+            font-weight: 400;
+            color: #1ed760;
+            text-shadow: 0 0 22px rgba(30, 215, 96, 0.2);
+        }
+
+
+        /* ===== FORM LAYOUT ===== */
+        form {
+            max-width: 1000px;
+            margin: 40px auto 0;
+        }
+
+        /* Grid for the different selection sections */
+        .box1 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        /* ===== SECTION CARDS ===== */
+        .box1 h3 {
+            grid-column: auto;
+            align-self: end;
+            margin: 0;
+            padding: 0 0 12px;
+            color:#1ed760;
+            font-family: "Pixelify Sans", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 1;
+            font-size: 30px;
+            font-style: normal;
+            line-height: 1.7;
+            border-bottom: 1px solid #103621;
+        }
+
+        /* Each selection section gets its own card.
+   The headings and controls remain in their original HTML order. */
+        .box1 {
+            align-items: stretch;
+        }
+
+        /* Style the entire form container */
+        .box1 {
+            padding: 0;
+        }
+
+        /* Individual headings and their following controls */
+        .box1>h3 {
+            position: relative;
+        }
+
+        /* ===== GENRES, MOODS AND ERAS ===== */
+        /* Style checkbox labels as compact selection tiles */
+        .box1 label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            width: 100%;
+            margin: 0 0 9px;
+            padding: 9px 12px;
+            color: #d4e2d9;
+            background: #1a2b23;
+            border: 1px solid #1a2c21;
+            border-radius: 7px;
+            font-family: "Geist Pixel", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-variation-settings:
+                "ELSH" 0;
+            font-size: 17px;
+            line-height: 1.4;
+            cursor: pointer;
+            transition: background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .box1 label:hover {
+            color: #ffffff;
+            background: #233d2f;
+            border-color: #1ed760;
+        }
+
+        /* Custom checkbox appearance */
+        .box1 input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            accent-color: #1ed760;
+            cursor: pointer;
+        }
+
+        /* ===== ARTIST SELECTION ===== */
+        .box1 select {
+            width: 100%;
+            min-height: 300px;
+            padding: 10px;
+            color: #e4f0e8;
+            background: #14251c;
+            border: 1px solid #345744;
+            border-radius: 8px;
+            outline: none;
+            font-family: "Geist Pixel", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-size: 17px;
+            font-style: normal;
+            font-variation-settings:
+                "ELSH" 0;
+            cursor: pointer;
+            transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .box1 select:focus,
+        .box1 input[type="number"]:focus {
+            border-color: #1ed760;
+            box-shadow: 0 0 0 3px rgba(30, 215, 96, 0.1);
+        }
+
+        .box1 option {
+            padding: 7px;
+            background: #14251c;
+            color: #e4f0e8;
+        }
+
+        /* ===== NUMBER OF SONGS ===== */
+        .box1 input[type="number"] {
+            width: 100%;
+            padding: 13px 15px;
+            color: #1ed760;
+            background: #14251c;
+            border: 1px solid #345744;
+            border-radius: 8px;
+            outline: none;
+            font-family: "Geist Pixel", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-size: 17px;
+            font-style: normal;
+            font-variation-settings:
+                "ELSH" 0;
+            transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        /* ===== GENERATE BUTTON ===== */
+        form>button {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            margin: 35px auto 0;
+            padding: 17px 24px;
+            color: #0c1b11;
+            background: #10b94b;
+            border: 1px solid #1ed760;
+            border-radius: 8px;
+            font-family: "Press Start 2P", system-ui;
+            font-size: 12px;
+            line-height: 1.8;
+            cursor: pointer;
+            transition: background 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        form>button:hover {
+            background: #22ac52;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(30, 215, 96, 0.22);
+        }
+
+        form>button:active {
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 650px) {
+            body {
+                padding: 35px 16px 50px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            h1::after {
+                font-size: 8px;
+                letter-spacing: 1.5px;
+            }
+
+            .box1 {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .box1 h3 {
+                font-size: 21px;
+            }
+
+            form>button {
+                max-width: 100%;
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>MUSIC PLAYLIST GENERATOR</h1>
+
+    <form action="/generate" method="POST">
+        <div class="box1">
+            <section class="selection-card">
+                <h3>Choose your genres</h3>
+                {% for genre in genres %}
+                <label>
+                    <input type="checkbox" name="genres" value="{{ genre['Genre_Id'] }}">
+                    {{ genre['Genre_Name'] }}
+                </label><br>
+                {% endfor %}
+            </section>
+            <section class="selection-card">
+                <h3>Choose your moods</h3>
+                {% for mood in moods %}
+                <label>
+                    <input type="checkbox" name="moods" value="{{ mood['Mood_Id'] }}">
+                    {{ mood['Mood_Name'] }}
+                </label><br>
+                {% endfor %}
+            </section>
+            <section class="selection-card">
+                <h3>Choose your eras</h3>
+                {% for era in eras %}
+                <label>
+                    <input type="checkbox" name="eras" value="{{ era['Era_Id'] }}">
+                    {{ era['Era_Name'] }}
+                </label><br>
+                {% endfor %}
+            </section>
+            <section class="selection-card">
+                <h3>Choose favourite artists</h3>
+                <select name="artists" multiple>
+                    {% for artist in artists %}
+                    <option value="{{ artist['Artist_Id'] }}">
+                        {{ artist['Artist_Name'] }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </section>
+            <section class="selection-card">
+                <h3>Number of songs</h3>
+                <input type="number" name="song_count" value="20" min="1" max="50">
+            </section>
+        </div>
+        <br><br>
+        <button type="submit">Generate My Playlist</button>
+    </form>
+</body>
+
+</html>
